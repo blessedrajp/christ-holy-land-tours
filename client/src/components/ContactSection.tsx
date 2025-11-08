@@ -4,20 +4,63 @@ import { SiWhatsapp, SiFacebook, SiInstagram, SiYoutube } from 'react-icons/si';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { useMutation } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
+import type { InsertContact } from '@shared/schema';
 
 export default function ContactSection() {
+  const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    date: '',
-    travelers: '1',
+    preferredDate: '',
+    numberOfTravelers: '1',
     message: '',
+  });
+
+  const contactMutation = useMutation({
+    mutationFn: async (data: InsertContact) => {
+      return await apiRequest('/api/contacts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: 'Inquiry Sent Successfully!',
+        description: 'Thank you for your interest. Our team will contact you shortly.',
+      });
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        preferredDate: '',
+        numberOfTravelers: '1',
+        message: '',
+      });
+    },
+    onError: () => {
+      toast({
+        title: 'Error',
+        description: 'Failed to send inquiry. Please try again.',
+        variant: 'destructive',
+      });
+    },
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
+    contactMutation.mutate({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone || null,
+      preferredDate: formData.preferredDate || null,
+      numberOfTravelers: parseInt(formData.numberOfTravelers),
+      message: formData.message || null,
+    });
   };
 
   return (
@@ -86,8 +129,8 @@ export default function ContactSection() {
                   <Input
                     id="date"
                     type="date"
-                    value={formData.date}
-                    onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                    value={formData.preferredDate}
+                    onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
                     data-testid="input-date"
                   />
                 </div>
@@ -100,8 +143,8 @@ export default function ContactSection() {
                     id="travelers"
                     type="number"
                     min="1"
-                    value={formData.travelers}
-                    onChange={(e) => setFormData({ ...formData, travelers: e.target.value })}
+                    value={formData.numberOfTravelers}
+                    onChange={(e) => setFormData({ ...formData, numberOfTravelers: e.target.value })}
                     data-testid="input-travelers"
                   />
                 </div>
@@ -123,10 +166,11 @@ export default function ContactSection() {
 
               <Button
                 type="submit"
+                disabled={contactMutation.isPending}
                 className="w-full bg-primary text-primary-foreground hover-elevate active-elevate-2"
                 data-testid="button-send-inquiry"
               >
-                Send Inquiry
+                {contactMutation.isPending ? 'Sending...' : 'Send Inquiry'}
               </Button>
             </form>
           </div>
