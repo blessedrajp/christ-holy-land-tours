@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Calendar, Heart, BadgeCheck, Headphones } from 'lucide-react';
 
-import aboutImage from '@assets/generated_images/Tourist_group_Western_Wall_8cd1e121.png';
+import aboutImage from '@/assets/generated_images/Tourist_group_Western_Wall_8cd1e121.png';
 
 interface StatCounterProps {
   end: number;

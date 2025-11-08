@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-import heroImage1 from '@assets/generated_images/Jerusalem_Golden_Dome_sunset_24b3a719.png';
-import heroImage2 from '@assets/generated_images/Sea_of_Galilee_sunrise_boat_4a7ac07c.png';
-import heroImage3 from '@assets/generated_images/Church_of_Nativity_Bethlehem_a72899bc.png';
-import heroImage4 from '@assets/generated_images/Jordan_River_baptism_site_4ef5e3a4.png';
-import heroImage5 from '@assets/generated_images/Dead_Sea_landscape_panorama_cde3cdad.png';
+import heroImage1 from '@/assets/generated_images/Jerusalem_Golden_Dome_sunset_24b3a719.png';
+import heroImage2 from '@/assets/generated_images/Sea_of_Galilee_sunrise_boat_4a7ac07c.png';
+import heroImage3 from '@/assets/generated_images/Church_of_Nativity_Bethlehem_a72899bc.png';
+import heroImage4 from '@/assets/generated_images/Jordan_River_baptism_site_4ef5e3a4.png';
+import heroImage5 from '@/assets/generated_images/Dead_Sea_landscape_panorama_cde3cdad.png';
 
 const slides = [
   { image: heroImage1, alt: "Jerusalem's Golden Dome at sunset" },

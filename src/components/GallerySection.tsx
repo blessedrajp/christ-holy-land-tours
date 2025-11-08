@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 
-import img1 from '@assets/generated_images/Western_Wall_plaza_95d29761.png';
-import img2 from '@assets/generated_images/Holy_Sepulchre_interior_3eebbd11.png';
-import img3 from '@assets/generated_images/Nazareth_church_landscape_41442083.png';
-import img4 from '@assets/generated_images/Mount_of_Olives_view_4811ab98.png';
-import img5 from '@assets/generated_images/Dead_Sea_salt_formations_7a19e6b8.png';
-import img6 from '@assets/generated_images/Capernaum_synagogue_ruins_81ce9858.png';
-import img7 from '@assets/generated_images/Bethlehem_cityscape_overview_45a1d6da.png';
-import img8 from '@assets/generated_images/Jerusalem_Golden_Dome_sunset_24b3a719.png';
+import img1 from '@/assets/generated_images/Western_Wall_plaza_95d29761.png';
+import img2 from '@/assets/generated_images/Holy_Sepulchre_interior_3eebbd11.png';
+import img3 from '@/assets/generated_images/Nazareth_church_landscape_41442083.png';
+import img4 from '@/assets/generated_images/Mount_of_Olives_view_4811ab98.png';
+import img5 from '@/assets/generated_images/Dead_Sea_salt_formations_7a19e6b8.png';
+import img6 from '@/assets/generated_images/Capernaum_synagogue_ruins_81ce9858.png';
+import img7 from '@/assets/generated_images/Bethlehem_cityscape_overview_45a1d6da.png';
+import img8 from '@/assets/generated_images/Jerusalem_Golden_Dome_sunset_24b3a719.png';
 
 const galleryImages = [
   { src: img1, location: 'Western Wall Plaza', category: 'Jerusalem', date: 'March 2024' },

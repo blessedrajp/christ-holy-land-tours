@@ -107,7 +107,7 @@ export default function Footer() {
             <SiPaypal className="w-10 h-6 text-secondary-foreground/60" />
           </div>
           <p className="text-sm text-secondary-foreground/80">
-            Made with ❤️ for pilgrims worldwide
+            Made with ❤️ Blessy
           </p>
         </div>
       </div>
